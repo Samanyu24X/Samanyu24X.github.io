@@ -3249,6 +3249,20 @@ input, select, textarea {
 	display: block;
   }
 
+/* Job Radar tile: the image is a document, not a photo, so show all of it instead
+   of cropping it to fill. The column is 348px wide where #main hits its 54em cap
+   and wider or narrower elsewhere, so object-fit:cover clipped the card's edges.
+   The letterbox colour matches the image's own background, so the seam is invisible. */
+.work-item .image.thumb.thumb-contain { background: #eceff1; }
+  .work-item .image.thumb.thumb-contain img { object-fit: contain; }
+
+/* .image:before lays a dark overlay texture over every thumbnail at 0.5 opacity even
+   at rest, which reads as "already hovered" on a screenshot of text. Lift it here and
+   restore the full overlay on hover, so the "View" affordance still works. The four
+   classes outrank .image.thumb:hover:before, hence the explicit hover rule. */
+.work-item .image.thumb.thumb-contain:before { opacity: 0.15; }
+  .work-item .image.thumb.thumb-contain:hover:before { opacity: 1.0; }
+
 /* Navbar styles */
 #navbar {
 	position: fixed;
