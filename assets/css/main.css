@@ -3257,11 +3257,11 @@ input, select, textarea {
   .work-item .image.thumb.thumb-contain img { object-fit: contain; }
 
 /* .image:before lays a dark overlay texture over every thumbnail at 0.5 opacity even
-   at rest, which reads as "already hovered" on a screenshot of text. Lift it here and
-   restore the full overlay on hover, so the "View" affordance still works. The four
-   classes outrank .image.thumb:hover:before, hence the explicit hover rule. */
-.work-item .image.thumb.thumb-contain:before { opacity: 0.15; }
-  .work-item .image.thumb.thumb-contain:hover:before { opacity: 1.0; }
+   at rest, which reads as "already hovered". Lift it on tiles that opt in, and restore
+   the full overlay on hover so the "View" affordance still works. The four classes
+   outrank .image.thumb:hover:before, hence the explicit hover rule. */
+.work-item .image.thumb.thumb-bright:before { opacity: 0.15; }
+  .work-item .image.thumb.thumb-bright:hover:before { opacity: 1.0; }
 
 /* Navbar styles */
 #navbar {
